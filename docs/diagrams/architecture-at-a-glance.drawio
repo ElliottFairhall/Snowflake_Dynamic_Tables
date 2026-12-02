@@ -1,0 +1,85 @@
+<mxfile host="drawio-design">
+  <diagram id="page-1" name="Architecture at a glance">
+    <mxGraphModel grid="1" gridSize="10" background="#f9fafb">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="zone1" value="notebook/ (Snowflake Notebook, SQL cells)" style="whiteSpace=wrap;html=1;fontSize=12;zone=1;dashed=1;verticalAlign=top;fontStyle=1;fontFamily=Inter;fillColor=#f1f5f9;strokeColor=#65758b;fontColor=#365c7d;" vertex="1" parent="1">
+          <mxGeometry x="20" y="0" width="420" height="760" as="geometry" />
+        </mxCell>
+        <mxCell id="zone2" value="scripts/ (SQL, SYSADMIN)" style="whiteSpace=wrap;html=1;fontSize=12;zone=1;dashed=1;verticalAlign=top;fontStyle=1;fontFamily=Inter;fillColor=#f1f5f9;strokeColor=#65758b;fontColor=#365c7d;" vertex="1" parent="1">
+          <mxGeometry x="500" y="10" width="420" height="350" as="geometry" />
+        </mxCell>
+        <mxCell id="raw" value="raw schema - Snowflake tables" style="whiteSpace=wrap;html=1;fontSize=12;shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=10;fontFamily=Inter;fillColor=#659eb9;strokeColor=#365c7d;fontColor=#0f1729;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="160" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="stg" value="staging dynamic tables - TARGET_LAG 1 minute" style="whiteSpace=wrap;html=1;fontSize=12;rounded=1;fontFamily=Inter;fillColor=#365c7d;strokeColor=#365c7d;fontColor=#ffffff;absoluteArcSize=1;arcSize=24;" vertex="1" parent="1">
+          <mxGeometry x="150" y="270" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="mart" value="marts dynamic tables - DOWNSTREAM and 1 minute lag" style="whiteSpace=wrap;html=1;fontSize=12;rounded=1;fontFamily=Inter;fillColor=#365c7d;strokeColor=#365c7d;fontColor=#ffffff;absoluteArcSize=1;arcSize=24;" vertex="1" parent="1">
+          <mxGeometry x="150" y="480" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="wh" value="XSMALL warehouse - AUTO_SUSPEND 60" style="whiteSpace=wrap;html=1;fontSize=12;rounded=1;fontFamily=Inter;fillColor=#365c7d;strokeColor=#365c7d;fontColor=#ffffff;absoluteArcSize=1;arcSize=24;" vertex="1" parent="1">
+          <mxGeometry x="260" y="50" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="clean" value="Cleanup cell - DROP DATABASE, WAREHOUSE" style="whiteSpace=wrap;html=1;fontSize=12;rounded=1;fontFamily=Inter;fillColor=#365c7d;strokeColor=#365c7d;fontColor=#ffffff;absoluteArcSize=1;arcSize=24;" vertex="1" parent="1">
+          <mxGeometry x="150" y="680" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="s0" value="00 setup - DYNAMIC_RAW and DYNAMIC_ANALYTICS databases" style="whiteSpace=wrap;html=1;fontSize=12;rounded=1;fontFamily=Inter;fillColor=#365c7d;strokeColor=#365c7d;fontColor=#ffffff;absoluteArcSize=1;arcSize=24;" vertex="1" parent="1">
+          <mxGeometry x="520" y="50" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="src" value="DYNAMIC_RAW.SALES.ORDERS - DYNAMIC_RAW.STAGING.CUSTOMERS" style="whiteSpace=wrap;html=1;fontSize=12;shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=10;fontFamily=Inter;fillColor=#659eb9;strokeColor=#365c7d;fontColor=#0f1729;" vertex="1" parent="1">
+          <mxGeometry x="589.25" y="260" width="241.5" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="s1" value="01 management - ALTER DYNAMIC TABLE, commented" style="whiteSpace=wrap;html=1;fontSize=12;rounded=1;fontFamily=Inter;fillColor=#365c7d;strokeColor=#365c7d;fontColor=#ffffff;absoluteArcSize=1;arcSize=24;" vertex="1" parent="1">
+          <mxGeometry x="740" y="50" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-1" value="read by" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.3333;entryY=0.0;entryDx=0;entryDy=0;fontFamily=Inter;fontColor=#0f1729;strokeColor=#65758b;labelBackgroundColor=#f9fafb;" edge="1" parent="1" source="raw" target="stg">
+          <mxGeometry relative="1" as="geometry" x="-0.803">
+            <Array as="points">
+              <mxPoint x="120" y="166" />
+              <mxPoint x="203.328" y="166" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-2" value="joined by" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.3333;entryY=0.0;entryDx=0;entryDy=0;fontFamily=Inter;fontColor=#0f1729;strokeColor=#65758b;labelBackgroundColor=#f9fafb;" edge="1" parent="1" source="stg" target="mart">
+          <mxGeometry relative="1" as="geometry" x="-0.683">
+            <Array as="points">
+              <mxPoint x="230" y="386" />
+              <mxPoint x="203.328" y="386" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-3" value="refreshes" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;exitX=0.3333;exitY=1.0;exitDx=0;exitDy=0;entryX=0.6667;entryY=0.0;entryDx=0;entryDy=0;fontFamily=Inter;fontColor=#0f1729;strokeColor=#65758b;labelBackgroundColor=#f9fafb;" edge="1" parent="1" source="wh" target="stg">
+          <mxGeometry relative="1" as="geometry" x="0.575">
+            <Array as="points">
+              <mxPoint x="313.328" y="178" />
+              <mxPoint x="256.672" y="178" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-4" value="refreshes" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;exitX=0.6667;exitY=1.0;exitDx=0;exitDy=0;entryX=0.6667;entryY=0.0;entryDx=0;entryDy=0;fontFamily=Inter;fontColor=#0f1729;strokeColor=#65758b;labelBackgroundColor=#f9fafb;" edge="1" parent="1" source="wh" target="mart">
+          <mxGeometry relative="1" as="geometry" x="0.536">
+            <Array as="points">
+              <mxPoint x="366.672" y="156" />
+              <mxPoint x="930" y="156" />
+              <mxPoint x="930" y="444" />
+              <mxPoint x="256.672" y="444" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-5" value="removed by" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;fontFamily=Inter;fontColor=#0f1729;strokeColor=#65758b;labelBackgroundColor=#f9fafb;" edge="1" parent="1" source="mart" target="clean">
+          <mxGeometry relative="1" as="geometry" x="0" />
+        </mxCell>
+        <mxCell id="edge-6" value="seeds" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;dashed=1;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;fontFamily=Inter;fontColor=#0f1729;strokeColor=#65758b;labelBackgroundColor=#f9fafb;" edge="1" parent="1" source="s0" target="src">
+          <mxGeometry relative="1" as="geometry" x="0.777">
+            <Array as="points">
+              <mxPoint x="600" y="202" />
+              <mxPoint x="710" y="202" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,6 +1,6 @@
 # Snowflake Dynamic Tables - Architecture and design rationale
 
-*Last updated: 2026-11-07 · commit 2edefc322*
+*Last updated: 2026-12-02 · commit c2f7a6232*
 
 ## 1. Purpose and scope
 
@@ -23,20 +23,9 @@ claim about that beyond the statement above.
 
 The content is split in two. The notebook holds the real exercise; the `scripts/` folder holds supporting material.
 
-```mermaid
-graph LR
-    subgraph nb["notebook/ (Snowflake Notebook, SQL cells)"]
-        raw[("raw schema - Snowflake tables")] -->|read by| stg["staging dynamic tables - TARGET_LAG 1 minute"]
-        stg -->|joined by| mart["marts dynamic tables - DOWNSTREAM and 1 minute lag"]
-        wh["XSMALL warehouse - AUTO_SUSPEND 60"] -->|refreshes| stg
-        wh -->|refreshes| mart
-        mart -->|removed by| clean["Cleanup cell - DROP DATABASE, WAREHOUSE"]
-    end
-    subgraph sc["scripts/ (SQL, SYSADMIN)"]
-        s0["00 setup - DYNAMIC_RAW and DYNAMIC_ANALYTICS databases"] -.->|seeds| src[("DYNAMIC_RAW.SALES.ORDERS - DYNAMIC_RAW.STAGING.CUSTOMERS")]
-        s1["01 management - ALTER DYNAMIC TABLE, commented"]
-    end
-```
+![Architecture at a glance diagram](diagrams/architecture-at-a-glance.png)
+
+Diagram source: [architecture-at-a-glance.drawio](diagrams/architecture-at-a-glance.drawio)
 
 In the notebook, two staging tables read raw data, a customer dimension (lag `DOWNSTREAM`) and a daily sales fact (lag
 one minute) build on them, and one XSMALL warehouse refreshes everything. The scripts do not create a dynamic table.
