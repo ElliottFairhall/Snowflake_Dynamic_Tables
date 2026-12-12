@@ -49,7 +49,7 @@ In this tutorial, we’ll be exploring how to construct a database, schema, and 
 into creating a collection of Dynamic Tables, and implementing the concept of
 [STAR Schema](https://en.wikipedia.org/wiki/Star_schema) data modelling based off of the data.
 
-[Link to Tutorial](https://github.com/ElliottFairhall/Snowflake_Dynamic_Tables/blob/main/Tutorial/DYNAMICTABLETUTORIAL.md)
+[Open the tutorial notebook](../notebook/Dynamic_Tables_Tutorial.ipynb)
 
 By the end of this tutorial, you’ll have gained a comprehensive understanding of how to leverage one of Snowflake’s
 newest features to efficiently create a ETL/ELT pipeline, with minimal effort.
@@ -63,7 +63,7 @@ Citizen Developers a new tool in their arsenal to transform data within the Snow
 
 ## 📖 Additional Resources
 
-- [Quick Start - Dynamic Tables](https://quickstarts.snowflake.com/guide/getting_started_with_dynamic_tables/index.html?index=..%2F..index#2)
+- [Snowflake docs - Dynamic Tables](https://docs.snowflake.com/en/user-guide/dynamic-tables-about)
 - [Data Engineering Simplified Video - Dynamic Tables](https://www.youtube.com/watch?v=cNWRefIxXpw)
 - [Snowflake Dynamic Table — Complete Guide — 1 | by Alexander | Snowflake | Medium](https://medium.com/snowflake/snowflake-dynamic-table-complete-guide-1-7b27925e099d#:~:text=Dynamic%20tables%20are%20tables%20that,statement%20to%20perform%20the%20transformation.)
 
