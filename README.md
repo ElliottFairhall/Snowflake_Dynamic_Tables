@@ -4,7 +4,7 @@
 
 [![Snowflake](https://img.shields.io/badge/Snowflake-Cloud%20Data%20Platform-29B5E8?style=flat&logo=snowflake)](https://www.snowflake.com/)
 [![SQL](https://img.shields.io/badge/SQL-Snowflake%20Dialect-lightgrey)](https://docs.snowflake.com/)
-[![Status](https://img.shields.io/badge/Status-Educational-success)](https://github.com/ElliottFairhall/Snowflake_Dynamic_Tables_Tutorial)
+[![Status](https://img.shields.io/badge/Status-Educational-success)](https://github.com/ElliottFairhall/Snowflake_Dynamic_Tables)
 
 A dedicated tutorial project for **Snowflake Dynamic Tables**. This repository provides a hands-on guide to creating and
 managing declarative data pipelines that simplify ETL/ELT workflows using the `TARGET_LAG` parameter.
@@ -23,7 +23,7 @@ ______________________________________________________________________
 ## Project Structure
 
 ```text
-Snowflake_Dynamic_Tables_Tutorial/
+Snowflake_Dynamic_Tables/
 ├── README.md               # You are here
 ├── Tutorial/
 │   └── DYNAMIC_TABLES_TUTORIAL.md # Step-by-step walkthrough
