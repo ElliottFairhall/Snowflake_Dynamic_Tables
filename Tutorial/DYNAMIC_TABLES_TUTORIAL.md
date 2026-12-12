@@ -22,8 +22,8 @@
 
 Welcome to this tutorial on Dynamic Tables within Snowflake! This tutorial is designed to help you understand and
 implement Dynamic Tables in your Snowflake environment. By the end of this tutorial, you'll be able to confidently use
-this feature to enhance your data processing capabilities and create fast, reliable and enterprise-grade ETL pipelines.
-So, let's dive in! 🏊‍♀️
+this feature to enhance your data processing capabilities and create fast, reliable ETL pipelines. So, let's dive in!
+🏊‍♀️
 
 ### 📝 Introduction to Dynamic Tables in Snowflake
 
